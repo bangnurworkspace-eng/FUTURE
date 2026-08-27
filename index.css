@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-primary: #6D5DF6;
+  --color-secondary: #4F7CFF;
+  --color-income: #16A34A;
+  --color-expense: #EF4444;
+  --color-investment: #8B5CF6;
+  --color-saving: #06B6D4;
+  --color-warning: #F59E0B;
+  --color-info: #3B82F6;
+
+  /* Global background colors */
+  --color-bg-light: #F9FAFB;
+  --color-surface-light: #FFFFFF;
+  --color-border-light: #E5E7EB;
+  --color-text-light: #111827;
+  --color-text-muted-light: #6B7280;
+  --color-hover-light: #F3F4F6;
+
+  --color-bg-dark: #0B1120;
+  --color-sidebar-dark: #111827;
+  --color-navbar-dark: #111827;
+  --color-card-dark: #111827;
+  --color-border-dark: #1F2937;
+  --color-text-dark: #F9FAFB;
+  --color-text-muted-dark: #9CA3AF;
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary;
+  }
+  
+  .glass {
+    @apply bg-surface-light/80 backdrop-blur-xl border border-border-light shadow-[0_8px_30px_rgb(0,0,0,0.04)] 
+    dark:bg-card-dark/80 dark:border-border-dark dark:shadow-none;
+  }
+  
+  .card-base {
+    @apply bg-surface-light border border-border-light rounded-[24px] shadow-[0_8px_30px_rgb(0,0,0,0.04)]
+    dark:bg-card-dark dark:border-border-dark dark:shadow-none overflow-hidden transition-all duration-300;
+  }
+
+  .btn-primary {
+    @apply bg-primary hover:bg-primary/90 text-white font-medium py-3 px-6 rounded-[24px] shadow-[0_8px_30px_rgba(109,93,246,0.3)] transition-all duration-300 transform hover:-translate-y-0.5 active:translate-y-0;
+  }
+  
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+body {
+  @apply bg-bg-light text-text-light font-sans antialiased transition-colors duration-300 ease-in-out selection:bg-primary/30 overflow-x-hidden;
+}
+
+.dark body {
+  @apply bg-bg-dark text-text-dark;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  @apply font-display tracking-tight;
+}
+
